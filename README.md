@@ -6,11 +6,11 @@ A supplier calls a bakery about a particular lot of almond flour. Which products
 
 ## Try the recall drill
 
-Start with the sample bakery. Select **AL-041**. Its 5 kg of almond flour went into two batches, leaving 3,050 g unused. Of 78 baked units, 24 remain on site. Three dispatches went to two destinations.
+In the practice kitchen, select **AL-041**. Its 5 kg of almond flour went into two batches, leaving 3,050 g unused. Of 78 baked units, 24 remain on site. Three dispatches went to two destinations.
 
 1. Choose **Place on hold** and enter a reason. The app blocks new use of the lot and dispatch of both affected batches.
 2. Record a response for the 20 croissants sent to Park Street. Two dispatches still need responses, including a separate shipment to the same counter.
-3. Select **BT-219**. The croissants stay blocked because they also contain the held flour. Milk rolls can still be dispatched.
+3. Open **Recipe lots** under Almond croissants and select **BT-219** (butter). The croissants stay blocked because they contain the held flour. Milk rolls can still be dispatched.
 
 Staff can receive lots, search by ingredient, supplier or lot code, record multi-ingredient bakes, and log partial dispatches. Each record has a timestamp. Stock is calculated from quantities used and dispatched.
 
@@ -28,7 +28,7 @@ npm start
 
 Open http://127.0.0.1:3036. If MongoDB is already running, skip Docker and set `MONGODB_URI` in `.env`. Set `SAMPLE=0` before first start for an empty ledger. Startup never replaces existing records. For development, run `npm run dev:api` and `npm run dev` in separate terminals.
 
-The interactive static demo uses the same React interface and rules with browser storage. Run `npm run build:demo` followed by `npx vite preview --mode demo --outDir docs --port 4184`. The demo's reset button restores sample records.
+The practice kitchen uses the same React interface and rules. Run `npm run build:demo` followed by `npx vite preview --mode demo --outDir docs --port 4184`. Choose **Practice kitchen → Restart practice** to restore the original records.
 
 ## How a change is saved
 

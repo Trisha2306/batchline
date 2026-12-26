@@ -23,7 +23,8 @@ function Bake({ state, selected }) {
     <fieldset>
       <legend>Ingredients used</legend>
       {rows.map((row, i) => <div className="inputRow" key={row}>
-        <select aria-label={'Lot ' + (i + 1)} name="lotId" defaultValue={i === 0 ? selected : ''} required>
+        <select aria-label={'Lot ' + (i + 1)} name="lotId"
+          defaultValue={i === 0 && lots.some(l => l.id === selected) ? selected : ''} required>
           <option value="">Choose lot</option>
           {lots.map(l => <option value={l.id} key={l.id}>
             {l.code} · {l.name} ({remaining(state, l)} g)
@@ -83,7 +84,7 @@ export function Editor({ task, state, lot, close, submit, error, busy }) {
         <Field label="Units to send" name="units" numeric />
       </>}
       {task.type === 'hold' && <>
-        <p>Block further use of {lot.code} and dispatch of every batch containing it. Holds are permanent in this ledger.</p>
+        <p>This stops new bakes using {lot.code} and blocks dispatch of every batch made with it. You cannot undo this hold.</p>
         <Field label="Reason for hold" name="reason" max={200} placeholder="e.g. Supplier recall notice" />
       </>}
       {task.type === 'confirm' && <>
