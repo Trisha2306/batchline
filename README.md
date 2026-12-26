@@ -1,5 +1,7 @@
 # Batchline
 
+[Interactive demo](https://trisha2306.github.io/batchline/) · [Passing integration run](https://github.com/Trisha2306/batchline/actions/runs/51983399017)
+
 A supplier calls a bakery about a particular lot of almond flour. Which products used it, where did they go, and who still needs to respond? Batchline follows that lot from receipt through baking to each dispatch.
 
 ## Try the recall drill
@@ -46,11 +48,13 @@ npx playwright install chromium
 TEST_MONGODB_URI=mongodb://127.0.0.1:27017 npm run test:browser
 ```
 
-Eight local checks passed for stock, trace totals, holds, counter responses, HTTP validation and concurrent requests. The MongoDB test requires a running database and is skipped without the environment variable. The browser test runs the full workflow at a 390 px viewport. Both database tests use temporary databases. [GitHub Actions](https://github.com/Trisha2306/batchline/actions) runs these checks against MongoDB 8.
+Eight local checks passed for stock, trace totals, holds, counter responses, HTTP validation and concurrent requests. The MongoDB test requires a running database and is skipped without the environment variable. Both database tests use temporary databases.
+
+The first GitHub Actions run passed with MongoDB 8, including the persistence test, production build and 390 px browser workflow. The browser test receives a lot, rejects excessive consumption, records a bake, dispatches units, places a hold, logs a response and reloads to verify persistence.
 
 ## Code0 development review
 
-The Code0 VS Code extension reviewed three supplied Batchline code excerpts in a fresh chat. The review used the pasted code because the extension still pointed to another workspace. I checked the findings against the implementation and tests.
+During assisted development, the Code0 VS Code extension reviewed three supplied Batchline code excerpts in a fresh chat. The review used the pasted code because the extension still pointed to another workspace. The findings were checked against the implementation and tests.
 
 | Activity | Code0 observation | Verification and outcome |
 | --- | --- | --- |
